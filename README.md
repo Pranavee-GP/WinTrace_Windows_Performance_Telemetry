@@ -15,7 +15,7 @@
 
 ![WinTrace Walkthrough Preview](assets/wintrace_preview.gif)
 
-**[Watch Full 44-Second HD Idea & Live Walkthrough Video (`assets/wintrace_demo.mp4`)](assets/wintrace_demo.mp4)** · **[Architecture Deep Dive](docs/architecture.md)** · **[Quick Start](#-quick-start)** · **[Engineering Timeline](#-engineering-timeline--build-roadmap)**
+**[Watch Full Narrated HD Idea & Live Walkthrough Video — Voiceover + Captions (`assets/wintrace_demo.mp4`)](assets/wintrace_demo.mp4)** · **[Architecture Deep Dive](docs/architecture.md)** · **[Quick Start](#-quick-start)** · **[Engineering Timeline](#-engineering-timeline--build-roadmap)**
 
 </div>
 

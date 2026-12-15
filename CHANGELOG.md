@@ -2,6 +2,10 @@
 
 All notable changes to **WinTrace** are documented in this file.
 
+## [1.0.1] - 2026-12-15
+### Improved
+- Upgraded `assets/wintrace_demo.mp4` with full spoken neural voiceover narration (`en-US-AndrewNeural`, AAC 48kHz stereo) and synchronized burnt-in closed captions explaining both the beginner-friendly concept and C++20 technical implementation.
+
 ## [1.0.0] - 2026-12-15
 ### Added
 - **Cross-Platform C++20 Telemetry Core (`wintrace_core`)** with zero external heavy dependencies (SQLite3 + STL).
