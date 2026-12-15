@@ -1,0 +1,14 @@
+services:
+  wintrace:
+    build: .
+    container_name: wintrace-telemetry-engine
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.example
+    volumes:
+      - wintrace_reports:/app/reports
+    restart: unless-stopped
+
+volumes:
+  wintrace_reports:

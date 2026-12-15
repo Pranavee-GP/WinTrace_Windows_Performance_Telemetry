@@ -1,0 +1,26 @@
+# Build artifacts
+build/
+out/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.a
+*.so
+*.dll
+*.pdb
+
+# Local databases & runtime outputs
+*.db
+*.db-shm
+*.db-wal
+*.etl
+.env
+data/generated/
+reports/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

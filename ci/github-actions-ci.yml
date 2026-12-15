@@ -1,0 +1,40 @@
+name: WinTrace C++20 Cross-Platform CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SQLite3 and Ninja
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev ninja-build
+      - name: Configure CMake
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Run Automated Tests (CTest)
+        run: ctest --test-dir build --output-on-failure
+      - name: Smoke Test End-to-End Demo Pipeline
+        run: ./build/wintrace demo --out-dir ./ci_reports
+
+  build-and-test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SQLite3 via vcpkg
+        run: |
+          vcpkg install sqlite3:x64-windows
+      - name: Configure CMake (MSVC + Win32 PDH/PSAPI)
+        run: |
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+      - name: Build Release
+        run: cmake --build build --config Release
+      - name: Run Automated Tests (CTest)
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Smoke Test End-to-End Demo Pipeline
+        run: .\build\Release\wintrace.exe demo --out-dir .\ci_reports

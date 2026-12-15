@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="WinTrace Telemetry Engine" Team="Windows Performance Diagnostics" Comments="Custom ETW capture profile for CPU, Memory, Disk I/O, and Process Startup diagnostics">
+  <Profiles>
+    <SystemCollector Id="SystemCollector_WinTrace" Name="NT Kernel Logger">
+      <BufferSize Value="1024" />
+      <Buffers Value="64" />
+    </SystemCollector>
+
+    <EventCollector Id="EventCollector_WinTrace" Name="WinTrace User Event Collector">
+      <BufferSize Value="512" />
+      <Buffers Value="32" />
+    </EventCollector>
+
+    <SystemProvider Id="SystemProvider_WinTrace">
+      <Keywords>
+        <Keyword Value="CpuConfig" />
+        <Keyword Value="CSwitch" />
+        <Keyword Value="DiskIO" />
+        <Keyword Value="DiskIOInit" />
+        <Keyword Value="FileIO" />
+        <Keyword Value="HardFaults" />
+        <Keyword Value="Loader" />
+        <Keyword Value="MemoryInfo" />
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="ReadyThread" />
+        <Keyword Value="SampledProfile" />
+      </Keywords>
+      <Stacks>
+        <Stack Value="CSwitch" />
+        <Stack Value="DiskReadInit" />
+        <Stack Value="DiskWriteInit" />
+        <Stack Value="HardFault" />
+        <Stack Value="ReadyThread" />
+        <Stack Value="SampledProfile" />
+      </Stacks>
+    </SystemProvider>
+
+    <EventProvider Id="Provider_KernelProcess" Name="Microsoft-Windows-Kernel-Process" Level="4" />
+    <EventProvider Id="Provider_KernelMemory" Name="Microsoft-Windows-Kernel-Memory" Level="4" />
+    <EventProvider Id="Provider_Win32k" Name="Microsoft-Windows-Win32k" Level="4" />
+
+    <Profile Id="WinTrace.Verbose.File" Name="WinTrace" Description="WinTrace CPU, Memory, Disk I/O, and Startup ETW Profile" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="SystemCollector_WinTrace">
+          <SystemProviderId Value="SystemProvider_WinTrace" />
+        </SystemCollectorId>
+        <EventCollectorId Value="EventCollector_WinTrace">
+          <EventProviders>
+            <EventProviderId Value="Provider_KernelProcess" />
+            <EventProviderId Value="Provider_KernelMemory" />
+            <EventProviderId Value="Provider_Win32k" />
+          </EventProviders>
+        </EventCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>
